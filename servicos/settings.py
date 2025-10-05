@@ -109,10 +109,10 @@ else:
     DATABASES = {
         "default": {
             'ENGINE': 'django.db.backends.postgresql',
-            'NAME': 'dagjgmra6bck94',
+            'NAME': 'd39g9r2n6d6hs2',
             'USER': 'u71lo0hl2prk2v',
-            'PASSWORD': 'p7c0b8d9f79594dac5c5b95f2fc38a3208eb662cb439a00ff133de32c68f55801',
-            'HOST': 'casrkuuedp6an1.cluster-czrs8kj4isg7.us-east-1.rds.amazonaws.com',
+            'PASSWORD': 'pc14e019cc12b7805e71f463ddea1bdc77b3fde8ac8b46bec6b12ccf048714900',
+            'HOST': 'c4qfhpigiuidv8.cluster-czrs8kj4isg7.us-east-1.rds.amazonaws.com',
             'PORT': '5432',
             'OPTIONS': {
                 'options': '-c default_transaction_isolation=serializable -c client_encoding=UTF8'
