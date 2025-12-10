@@ -1,6 +1,7 @@
 import os
 import requests
 import zipfile
+import time
 from datetime import datetime, timedelta
 from django.shortcuts import render
 from django.conf import settings
@@ -11,8 +12,23 @@ from rest_framework import status
 def job_download_arquivos_CVM(pasta_destino='static/downloadbruto'):
     """Job para download de arquivos da CVM"""
     urls = [
-        # Ações
+        # Ações - FCA (Formulário Cadastral)
         "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/FCA/DADOS/fca_cia_aberta_2025.zip",
+        
+        # Ações - VLMO (Valor Mobiliário)
+        "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/VLMO/DADOS/vlmo_cia_aberta_2025.zip",
+        
+        # Ações - ITR (Informações Trimestrais)
+        "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2025.zip",
+
+        # Ações - IPE (Informe de Política de Execução)
+        "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_2025.zip",
+        
+        # Ofertas - Distribuição
+        "https://dados.cvm.gov.br/dados/OFERTA/DISTRIB/DADOS/oferta_distribuicao.zip",
+        
+        # Ações - FRE (Formulário de Referência)
+        "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/FRE/DADOS/fre_cia_aberta_2025.zip",
 
         # Fundos Imobiliários
         "https://dados.cvm.gov.br/dados/FII/DOC/INF_ANUAL/DADOS/inf_anual_fii_2024.zip",
@@ -425,10 +441,14 @@ def deletar_todos_arquivos_static():
 
 
 def executar_carga_arquivo(nome_arquivo):
-    """Executa carga de arquivo específico baseado no tipo"""
+    """Executa carga de arquivo específico baseado no tipo com movimentação padronizada"""
     try:
         import subprocess
         import sys
+        from gerenciador_arquivos import GerenciadorArquivos
+        
+        # Instanciar gerenciador
+        gerenciador = GerenciadorArquivos()
         
         # Caminho da pasta static
         STATIC_DIR = os.path.join(settings.BASE_DIR, 'static', 'downloadbruto')
@@ -442,25 +462,32 @@ def executar_carga_arquivo(nome_arquivo):
                 'pasta_buscada': STATIC_DIR
             }
         
+        # Verificar se já foi processado
+        if gerenciador.verificar_arquivo_ja_processado(nome_arquivo):
+            return {
+                'status': 'aviso',
+                'mensagem': f'Arquivo {nome_arquivo} já foi processado anteriormente',
+                'arquivo_solicitado': nome_arquivo,
+                'status_processamento': 'JA_PROCESSADO'
+            }
+        
         # Determinar qual script de carga usar baseado no nome do arquivo
         script_carga = None
         
         if 'TradeInformationConsolidatedFile' in nome_arquivo:
             script_carga = 'carga_b3_TradeInformationConsolidatedFile_sem_emoji.py'
         elif 'InstrumentsConsolidatedFile' in nome_arquivo:
-            # Usar o mesmo script para InstrumentsConsolidatedFile por enquanto
             script_carga = 'carga_b3_TradeInformationConsolidatedFile_sem_emoji.py'
         else:
-            return {
-                'status': 'erro',
-                'mensagem': f'Tipo de arquivo não suportado para carga: {nome_arquivo}',
-                'arquivo_solicitado': nome_arquivo,
-                'tipos_suportados': ['TradeInformationConsolidatedFile', 'InstrumentsConsolidatedFile']
-            }
+            # Usar processador inteligente para outros tipos
+            script_carga = 'processar_rapido_inteligente.py'
         
         # Caminho para o script de carga
-        pasta_rotinas = os.path.join(settings.BASE_DIR, 'rotinas_individuais')
-        script_path = os.path.join(pasta_rotinas, script_carga)
+        if script_carga.startswith('rotinas_individuais/'):
+            pasta_rotinas = os.path.join(settings.BASE_DIR, 'rotinas_individuais')
+            script_path = os.path.join(pasta_rotinas, script_carga)
+        else:
+            script_path = os.path.join(settings.BASE_DIR, script_carga)
         
         if not os.path.exists(script_path):
             return {
@@ -472,28 +499,59 @@ def executar_carga_arquivo(nome_arquivo):
         print(f"[CARGA] Executando carga para arquivo: {nome_arquivo}")
         print(f"[CARGA] Script: {script_path}")
         
-        # Executar script de carga passando o nome do arquivo como argumento
+        # Executar script de carga
+        inicio_processamento = time.time()
+        
         resultado_processo = subprocess.run(
-            [sys.executable, script_path, nome_arquivo],  # Passar nome do arquivo como argumento
-            cwd=pasta_rotinas,
+            [sys.executable, script_path, nome_arquivo],
+            cwd=os.path.dirname(script_path),
             capture_output=True,
             text=True,
-            timeout=300,  # 5 minutos de timeout
+            timeout=1800,  # 30 minutos de timeout para arquivos grandes
             encoding='utf-8',
-            errors='ignore'  # Ignorar caracteres não UTF-8
+            errors='ignore'
         )
+        
+        fim_processamento = time.time()
+        tempo_processamento = fim_processamento - inicio_processamento
         
         # Analisar resultado
         if resultado_processo.returncode == 0:
-            # Sucesso
+            # Extrair estatísticas da saída
+            registros_inseridos = 0
+            stdout = resultado_processo.stdout
+            
+            # Tentar extrair número de registros
+            import re
+            match = re.search(r'(\d+(?:,\d+)*)\s+registros', stdout)
+            if match:
+                registros_inseridos = int(match.group(1).replace(',', ''))
+            
+            # Preparar detalhes para o log
+            detalhes_processamento = {
+                'registros_inseridos': registros_inseridos,
+                'tempo_processamento': tempo_processamento,
+                'script_utilizado': script_carga,
+                'status': 'SUCESSO',
+                'metodo_processamento': 'API_CARGA_ARQUIVO'
+            }
+            
+            # Mover arquivo e criar logs (se ainda existe)
+            if os.path.exists(caminho_arquivo):
+                resultado_movimento = gerenciador.mover_arquivo_processado(nome_arquivo, detalhes_processamento)
+                if resultado_movimento['sucesso']:
+                    gerenciador.criar_marcador_processamento(nome_arquivo, "PROCESSADO_API")
+            
             return {
                 'status': 'sucesso',
                 'mensagem': f'Carga do arquivo {nome_arquivo} executada com sucesso',
                 'arquivo_processado': nome_arquivo,
                 'script_utilizado': script_carga,
+                'registros_inseridos': registros_inseridos,
+                'tempo_processamento': round(tempo_processamento, 2),
                 'codigo_retorno': resultado_processo.returncode,
                 'saida_stdout': resultado_processo.stdout,
-                'saida_stderr': resultado_processo.stderr if resultado_processo.stderr else None
+                'arquivo_movido': resultado_movimento.get('sucesso', False) if os.path.exists(caminho_arquivo) else True
             }
         else:
             # Erro na execução
@@ -503,6 +561,7 @@ def executar_carga_arquivo(nome_arquivo):
                 'arquivo_processado': nome_arquivo,
                 'script_utilizado': script_carga,
                 'codigo_retorno': resultado_processo.returncode,
+                'tempo_processamento': round(tempo_processamento, 2),
                 'saida_stdout': resultado_processo.stdout,
                 'saida_stderr': resultado_processo.stderr
             }
@@ -510,8 +569,9 @@ def executar_carga_arquivo(nome_arquivo):
     except subprocess.TimeoutExpired:
         return {
             'status': 'erro',
-            'mensagem': f'Timeout na execução da carga para arquivo {nome_arquivo} (5 minutos)',
-            'arquivo_processado': nome_arquivo
+            'mensagem': f'Timeout na execução da carga para arquivo {nome_arquivo} (30 minutos)',
+            'arquivo_processado': nome_arquivo,
+            'tempo_limite': 1800
         }
     except Exception as e:
         return {
@@ -1300,4 +1360,172 @@ def reiniciar_monitor(request):
             'success': False,
             'error': str(e),
             'timestamp': datetime.now().isoformat()
+        }, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+
+
+@api_view(['GET'])
+def executar_processamento_automatico(request):
+    """Processa automaticamente arquivos pendentes com movimentação padronizada"""
+    try:
+        from gerenciador_arquivos import GerenciadorArquivos
+        import subprocess
+        import sys
+        
+        # Instanciar gerenciador
+        gerenciador = GerenciadorArquivos()
+        
+        # Obter status dos arquivos
+        status_arquivos = gerenciador.verificar_status_arquivos()
+        arquivos_pendentes = status_arquivos.get('arquivos_pendentes', [])
+        
+        if not arquivos_pendentes:
+            return Response({
+                'status': 'info',
+                'mensagem': 'Não há arquivos pendentes para processamento',
+                'total_arquivos': 0,
+                'status_sistema': status_arquivos
+            })
+        
+        resultados = []
+        total_sucesso = 0
+        total_erro = 0
+        inicio_processamento = time.time()
+        
+        print(f"[PROCESSAMENTO] Iniciando processamento automático de {len(arquivos_pendentes)} arquivos")
+        
+        for arquivo in arquivos_pendentes:
+            print(f"[PROCESSAMENTO] Processando: {arquivo}")
+            inicio_arquivo = time.time()
+            
+            try:
+                # Usar processador inteligente
+                script_path = os.path.join(settings.BASE_DIR, 'processar_rapido_inteligente.py')
+                
+                resultado_processo = subprocess.run(
+                    [sys.executable, script_path, arquivo],
+                    cwd=settings.BASE_DIR,
+                    capture_output=True,
+                    text=True,
+                    timeout=1800,  # 30 minutos por arquivo
+                    encoding='utf-8',
+                    errors='ignore'
+                )
+                
+                fim_arquivo = time.time()
+                tempo_arquivo = fim_arquivo - inicio_arquivo
+                
+                if resultado_processo.returncode == 0:
+                    # Extrair estatísticas
+                    registros_inseridos = 0
+                    stdout = resultado_processo.stdout
+                    
+                    import re
+                    match = re.search(r'(\d+(?:,\d+)*)\s+registros', stdout)
+                    if match:
+                        registros_inseridos = int(match.group(1).replace(',', ''))
+                    
+                    resultados.append({
+                        'arquivo': arquivo,
+                        'status': 'sucesso',
+                        'registros_inseridos': registros_inseridos,
+                        'tempo_processamento': round(tempo_arquivo, 2),
+                        'mensagem': f'Processado com sucesso - {registros_inseridos} registros'
+                    })
+                    total_sucesso += 1
+                    print(f"[PROCESSAMENTO] ✅ {arquivo} - {registros_inseridos} registros em {tempo_arquivo:.2f}s")
+                    
+                else:
+                    resultados.append({
+                        'arquivo': arquivo,
+                        'status': 'erro',
+                        'tempo_processamento': round(tempo_arquivo, 2),
+                        'mensagem': f'Erro no processamento: {resultado_processo.stderr}',
+                        'codigo_retorno': resultado_processo.returncode
+                    })
+                    total_erro += 1
+                    print(f"[PROCESSAMENTO] ❌ {arquivo} - Erro: {resultado_processo.stderr}")
+                    
+            except subprocess.TimeoutExpired:
+                tempo_arquivo = time.time() - inicio_arquivo
+                resultados.append({
+                    'arquivo': arquivo,
+                    'status': 'timeout',
+                    'tempo_processamento': round(tempo_arquivo, 2),
+                    'mensagem': 'Timeout (30 minutos)'
+                })
+                total_erro += 1
+                print(f"[PROCESSAMENTO] ⏰ {arquivo} - Timeout")
+                
+            except Exception as e:
+                tempo_arquivo = time.time() - inicio_arquivo
+                resultados.append({
+                    'arquivo': arquivo,
+                    'status': 'erro',
+                    'tempo_processamento': round(tempo_arquivo, 2),
+                    'mensagem': f'Erro inesperado: {str(e)}'
+                })
+                total_erro += 1
+                print(f"[PROCESSAMENTO] 💥 {arquivo} - Erro: {str(e)}")
+        
+        fim_processamento = time.time()
+        tempo_total = fim_processamento - inicio_processamento
+        
+        # Status final
+        status_final = gerenciador.verificar_status_arquivos()
+        
+        return Response({
+            'status': 'concluido',
+            'mensagem': f'Processamento automático concluído',
+            'total_arquivos': len(arquivos_pendentes),
+            'total_sucesso': total_sucesso,
+            'total_erro': total_erro,
+            'tempo_total': round(tempo_total, 2),
+            'resultados': resultados,
+            'status_final': status_final
+        })
+        
+    except Exception as e:
+        return Response({
+            'status': 'erro',
+            'mensagem': f'Erro no processamento automático: {str(e)}'
+        }, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+
+
+@api_view(['GET'])
+def verificar_status_arquivos(request):
+    """Verifica status dos arquivos com gerenciador padronizado"""
+    try:
+        from gerenciador_arquivos import GerenciadorArquivos
+        
+        # Instanciar gerenciador
+        gerenciador = GerenciadorArquivos()
+        
+        # Obter status completo
+        status_arquivos = gerenciador.verificar_status_arquivos()
+        
+        # Informações adicionais
+        info_adicional = {
+            'pasta_download': gerenciador.pasta_download,
+            'pasta_processados': gerenciador.pasta_processados,
+            'pasta_logs': gerenciador.pasta_logs,
+            'timestamp_verificacao': time.time(),
+            'data_verificacao': datetime.now().isoformat()
+        }
+        
+        return Response({
+            'status': 'sucesso',
+            'mensagem': 'Status dos arquivos verificado com sucesso',
+            'dados': status_arquivos,
+            'info_sistema': info_adicional
+        })
+        
+    except ImportError:
+        return Response({
+            'status': 'erro',
+            'mensagem': 'Gerenciador de arquivos não disponível'
+        }, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+    except Exception as e:
+        return Response({
+            'status': 'erro',
+            'mensagem': f'Erro ao verificar status dos arquivos: {str(e)}'
         }, status=status.HTTP_500_INTERNAL_SERVER_ERROR)

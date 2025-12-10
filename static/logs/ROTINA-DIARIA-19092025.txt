@@ -5,8 +5,8 @@ LOG DE CARGA DIÁRIA DE ROTINAS
 INFORMAÇÕES GERAIS
 ----------------------------------------
 Data da carga: 19/09/2025
-Horário de início: 19/09/2025 02:04:28
-Horário de finalização: 19/09/2025 02:04:31
+Horário de início: 19/09/2025 07:32:06
+Horário de finalização: 19/09/2025 07:32:09
 Duração: 3 segundos
 Status: Concluída
 
@@ -18,9 +18,9 @@ Total de rotinas ignoradas: 0
 
 ROTINAS ADICIONADAS À FILA
 ----------------------------------------
-   - Carregar Preços Trade Consolidado (Diário) - 02:15
+   - Carregar Preços Trade Consolidado (Diário) - 02:54
    - Download CVM (Diário) - 01:40
-   - Download B3 (Diário) - 02:02
+   - Download B3 (Diário) - 02:50
 
 ================================================================================
 FIM DO LOG

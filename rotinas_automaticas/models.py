@@ -161,6 +161,299 @@ class AnualFcaCiaAbertaValorMobiliario(models.Model):
         return f"{self.nome_empresarial} - {self.codigo_negociacao}"
 
 
+class FcaCiaAbertaAuditor(models.Model):
+    """Tabela FCA - Auditores de Companhias Abertas"""
+    cnpj_companhia = models.TextField(null=True, blank=True)
+    data_referencia = models.TextField(null=True, blank=True)
+    versao = models.BigIntegerField(null=True, blank=True)
+    id_documento = models.BigIntegerField(null=True, blank=True)
+    nome_empresarial = models.TextField(null=True, blank=True)
+    auditor = models.TextField(null=True, blank=True)
+    cpf_cnpj_auditor = models.TextField(null=True, blank=True)
+    codigo_cvm_auditor = models.TextField(null=True, blank=True)
+    origem_auditor = models.TextField(null=True, blank=True)
+    data_inicio_atuacao_auditor = models.TextField(null=True, blank=True)
+    data_fim_atuacao_auditor = models.TextField(null=True, blank=True)
+    responsavel_tecnico = models.TextField(null=True, blank=True)
+    cpf_responsavel_tecnico = models.TextField(null=True, blank=True)
+    data_inicio_atuacao_responsavel_tecnico = models.TextField(null=True, blank=True)
+    data_fim_atuacao_responsavel_tecnico = models.TextField(null=True, blank=True)
+    data_carga = models.DateTimeField(auto_now_add=True)
+    fonte = models.CharField(max_length=20, default='CVM')
+
+    class Meta:
+        db_table = 'rotinas_automaticas_fca_cia_aberta_auditor'
+        verbose_name = 'FCA Auditor - Companhia Aberta'
+        verbose_name_plural = 'FCA Auditores - Companhias Abertas'
+
+    def __str__(self):
+        return f"{self.nome_empresarial} - {self.auditor}"
+
+
+class FcaCiaAbertaCanalDivulgacao(models.Model):
+    """Tabela FCA - Canal de Divulgação de Companhias Abertas"""
+    cnpj_companhia = models.TextField(null=True, blank=True)
+    data_referencia = models.TextField(null=True, blank=True)
+    versao = models.BigIntegerField(null=True, blank=True)
+    id_documento = models.BigIntegerField(null=True, blank=True)
+    nome_empresarial = models.TextField(null=True, blank=True)
+    canal_divulgacao = models.TextField(null=True, blank=True)
+    sigla_uf = models.TextField(null=True, blank=True)
+    data_carga = models.DateTimeField(auto_now_add=True)
+    fonte = models.CharField(max_length=20, default='CVM')
+
+    class Meta:
+        db_table = 'rotinas_automaticas_fca_cia_aberta_canal_divulgacao'
+        verbose_name = 'FCA Canal Divulgação - Companhia Aberta'
+        verbose_name_plural = 'FCA Canais Divulgação - Companhias Abertas'
+
+    def __str__(self):
+        return f"{self.nome_empresarial} - {self.canal_divulgacao}"
+
+
+class FcaCiaAbertaDepartamentoAcionistas(models.Model):
+    """Tabela FCA - Departamento de Acionistas de Companhias Abertas"""
+    cnpj_companhia = models.TextField(null=True, blank=True)
+    data_referencia = models.TextField(null=True, blank=True)
+    versao = models.BigIntegerField(null=True, blank=True)
+    id_documento = models.BigIntegerField(null=True, blank=True)
+    nome_empresarial = models.TextField(null=True, blank=True)
+    contato = models.TextField(null=True, blank=True)
+    data_inicio_contato = models.TextField(null=True, blank=True)
+    data_fim_contato = models.TextField(null=True, blank=True)
+    tipo_endereco = models.TextField(null=True, blank=True)
+    logradouro = models.TextField(null=True, blank=True)
+    complemento = models.TextField(null=True, blank=True)
+    bairro = models.TextField(null=True, blank=True)
+    cidade = models.TextField(null=True, blank=True)
+    sigla_uf = models.TextField(null=True, blank=True)
+    pais = models.TextField(null=True, blank=True)
+    cep = models.TextField(null=True, blank=True)
+    ddi_telefone = models.TextField(null=True, blank=True)
+    ddd_telefone = models.TextField(null=True, blank=True)
+    telefone = models.TextField(null=True, blank=True)
+    ddi_fax = models.TextField(null=True, blank=True)
+    ddd_fax = models.TextField(null=True, blank=True)
+    fax = models.TextField(null=True, blank=True)
+    email = models.TextField(null=True, blank=True)
+    data_carga = models.DateTimeField(auto_now_add=True)
+    fonte = models.CharField(max_length=20, default='CVM')
+
+    class Meta:
+        db_table = 'rotinas_automaticas_fca_cia_aberta_departamento_acionistas'
+        verbose_name = 'FCA Departamento Acionistas - Companhia Aberta'
+        verbose_name_plural = 'FCA Departamentos Acionistas - Companhias Abertas'
+
+    def __str__(self):
+        return f"{self.nome_empresarial} - {self.contato}"
+
+
+class FcaCiaAbertaDri(models.Model):
+    """Tabela FCA - DRI (Diretor de Relações com Investidores) de Companhias Abertas"""
+    cnpj_companhia = models.TextField(null=True, blank=True)
+    data_referencia = models.TextField(null=True, blank=True)
+    versao = models.BigIntegerField(null=True, blank=True)
+    id_documento = models.BigIntegerField(null=True, blank=True)
+    nome_empresarial = models.TextField(null=True, blank=True)
+    tipo_responsavel = models.TextField(null=True, blank=True)
+    responsavel = models.TextField(null=True, blank=True)
+    cpf_responsavel = models.TextField(null=True, blank=True)
+    tipo_endereco = models.TextField(null=True, blank=True)
+    logradouro = models.TextField(null=True, blank=True)
+    complemento = models.TextField(null=True, blank=True)
+    bairro = models.TextField(null=True, blank=True)
+    cidade = models.TextField(null=True, blank=True)
+    sigla_uf = models.TextField(null=True, blank=True)
+    uf = models.TextField(null=True, blank=True)
+    pais = models.TextField(null=True, blank=True)
+    cep = models.TextField(null=True, blank=True)
+    ddi_telefone = models.TextField(null=True, blank=True)
+    ddd_telefone = models.TextField(null=True, blank=True)
+    telefone = models.TextField(null=True, blank=True)
+    ddi_fax = models.TextField(null=True, blank=True)
+    ddd_fax = models.TextField(null=True, blank=True)
+    fax = models.TextField(null=True, blank=True)
+    email = models.TextField(null=True, blank=True)
+    data_inicio_atuacao = models.TextField(null=True, blank=True)
+    data_fim_atuacao = models.TextField(null=True, blank=True)
+    data_carga = models.DateTimeField(auto_now_add=True)
+    fonte = models.CharField(max_length=20, default='CVM')
+
+    class Meta:
+        db_table = 'rotinas_automaticas_fca_cia_aberta_dri'
+        verbose_name = 'FCA DRI - Companhia Aberta'
+        verbose_name_plural = 'FCA DRI - Companhias Abertas'
+
+    def __str__(self):
+        return f"{self.nome_empresarial} - {self.responsavel}"
+
+
+class FcaCiaAbertaEndereco(models.Model):
+    """Tabela FCA - Endereços de Companhias Abertas"""
+    cnpj_companhia = models.TextField(null=True, blank=True)
+    data_referencia = models.TextField(null=True, blank=True)
+    versao = models.BigIntegerField(null=True, blank=True)
+    id_documento = models.BigIntegerField(null=True, blank=True)
+    nome_empresarial = models.TextField(null=True, blank=True)
+    tipo_endereco = models.TextField(null=True, blank=True)
+    logradouro = models.TextField(null=True, blank=True)
+    complemento = models.TextField(null=True, blank=True)
+    bairro = models.TextField(null=True, blank=True)
+    cidade = models.TextField(null=True, blank=True)
+    sigla_uf = models.TextField(null=True, blank=True)
+    pais = models.TextField(null=True, blank=True)
+    cep = models.TextField(null=True, blank=True)
+    caixa_postal = models.TextField(null=True, blank=True)
+    ddi_telefone = models.TextField(null=True, blank=True)
+    ddd_telefone = models.TextField(null=True, blank=True)
+    telefone = models.TextField(null=True, blank=True)
+    ddi_fax = models.TextField(null=True, blank=True)
+    ddd_fax = models.TextField(null=True, blank=True)
+    fax = models.TextField(null=True, blank=True)
+    email = models.TextField(null=True, blank=True)
+    data_carga = models.DateTimeField(auto_now_add=True)
+    fonte = models.CharField(max_length=20, default='CVM')
+
+    class Meta:
+        db_table = 'rotinas_automaticas_fca_cia_aberta_endereco'
+        verbose_name = 'FCA Endereço - Companhia Aberta'
+        verbose_name_plural = 'FCA Endereços - Companhias Abertas'
+
+    def __str__(self):
+        return f"{self.nome_empresarial} - {self.tipo_endereco}"
+
+
+class FcaCiaAbertaEscriturador(models.Model):
+    """Tabela FCA - Escrituradores de Companhias Abertas"""
+    cnpj_companhia = models.TextField(null=True, blank=True)
+    data_referencia = models.TextField(null=True, blank=True)
+    versao = models.BigIntegerField(null=True, blank=True)
+    id_documento = models.BigIntegerField(null=True, blank=True)
+    nome_empresarial = models.TextField(null=True, blank=True)
+    escriturador = models.TextField(null=True, blank=True)
+    cnpj_escriturador = models.TextField(null=True, blank=True)
+    tipo_endereco = models.TextField(null=True, blank=True)
+    logradouro = models.TextField(null=True, blank=True)
+    complemento = models.TextField(null=True, blank=True)
+    bairro = models.TextField(null=True, blank=True)
+    cidade = models.TextField(null=True, blank=True)
+    sigla_uf = models.TextField(null=True, blank=True)
+    pais = models.TextField(null=True, blank=True)
+    cep = models.TextField(null=True, blank=True)
+    ddi_telefone = models.TextField(null=True, blank=True)
+    ddd_telefone = models.TextField(null=True, blank=True)
+    telefone = models.TextField(null=True, blank=True)
+    ddi_fax = models.TextField(null=True, blank=True)
+    ddd_fax = models.TextField(null=True, blank=True)
+    fax = models.TextField(null=True, blank=True)
+    email = models.TextField(null=True, blank=True)
+    data_inicio_atuacao = models.TextField(null=True, blank=True)
+    data_fim_atuacao = models.TextField(null=True, blank=True)
+    data_carga = models.DateTimeField(auto_now_add=True)
+    fonte = models.CharField(max_length=20, default='CVM')
+
+    class Meta:
+        db_table = 'rotinas_automaticas_fca_cia_aberta_escriturador'
+        verbose_name = 'FCA Escriturador - Companhia Aberta'
+        verbose_name_plural = 'FCA Escrituradores - Companhias Abertas'
+
+    def __str__(self):
+        return f"{self.nome_empresarial} - {self.escriturador}"
+
+
+class FcaCiaAbertaGeral(models.Model):
+    """Tabela FCA - Dados Gerais de Companhias Abertas"""
+    cnpj_companhia = models.TextField(null=True, blank=True)
+    data_referencia = models.TextField(null=True, blank=True)
+    versao = models.BigIntegerField(null=True, blank=True)
+    id_documento = models.BigIntegerField(null=True, blank=True)
+    nome_empresarial = models.TextField(null=True, blank=True)
+    data_nome_empresarial = models.TextField(null=True, blank=True)
+    nome_empresarial_anterior = models.TextField(null=True, blank=True)
+    data_constituicao = models.TextField(null=True, blank=True)
+    codigo_cvm = models.BigIntegerField(null=True, blank=True)
+    data_registro_cvm = models.TextField(null=True, blank=True)
+    categoria_registro_cvm = models.TextField(null=True, blank=True)
+    data_categoria_registro_cvm = models.TextField(null=True, blank=True)
+    situacao_registro_cvm = models.TextField(null=True, blank=True)
+    data_situacao_registro_cvm = models.TextField(null=True, blank=True)
+    pais_origem = models.TextField(null=True, blank=True)
+    pais_custodia_valores_mobiliarios = models.TextField(null=True, blank=True)
+    setor_atividade = models.TextField(null=True, blank=True)
+    descricao_atividade = models.TextField(null=True, blank=True)
+    situacao_emissor = models.TextField(null=True, blank=True)
+    data_situacao_emissor = models.TextField(null=True, blank=True)
+    especie_controle_acionario = models.TextField(null=True, blank=True)
+    data_especie_controle_acionario = models.TextField(null=True, blank=True)
+    dia_encerramento_exercicio_social = models.BigIntegerField(null=True, blank=True)
+    mes_encerramento_exercicio_social = models.BigIntegerField(null=True, blank=True)
+    data_alteracao_exercicio_social = models.TextField(null=True, blank=True)
+    pagina_web = models.TextField(null=True, blank=True)
+    data_carga = models.DateTimeField(auto_now_add=True)
+    fonte = models.CharField(max_length=20, default='CVM')
+
+    class Meta:
+        db_table = 'rotinas_automaticas_fca_cia_aberta_geral'
+        verbose_name = 'FCA Geral - Companhia Aberta'
+        verbose_name_plural = 'FCA Gerais - Companhias Abertas'
+
+    def __str__(self):
+        return f"{self.nome_empresarial} - {self.codigo_cvm}"
+
+
+class FcaCiaAbertaPaisEstrangeiroNegociacao(models.Model):
+    """Tabela FCA - Países Estrangeiros de Negociação de Companhias Abertas"""
+    cnpj_companhia = models.TextField(null=True, blank=True)
+    data_referencia = models.TextField(null=True, blank=True)
+    versao = models.BigIntegerField(null=True, blank=True)
+    id_documento = models.BigIntegerField(null=True, blank=True)
+    nome_empresarial = models.TextField(null=True, blank=True)
+    pais = models.TextField(null=True, blank=True)
+    data_admissao_negociacao = models.TextField(null=True, blank=True)
+    data_carga = models.DateTimeField(auto_now_add=True)
+    fonte = models.CharField(max_length=20, default='CVM')
+
+    class Meta:
+        db_table = 'rotinas_automaticas_fca_cia_aberta_pais_estrangeiro_negociacao'
+        verbose_name = 'FCA País Estrangeiro Negociação - Companhia Aberta'
+        verbose_name_plural = 'FCA Países Estrangeiros Negociação - Companhias Abertas'
+
+    def __str__(self):
+        return f"{self.nome_empresarial} - {self.pais}"
+
+
+class FcaCiaAbertaValorMobiliario(models.Model):
+    """Tabela FCA - Valores Mobiliários de Companhias Abertas"""
+    cnpj_companhia = models.TextField(null=True, blank=True)
+    data_referencia = models.TextField(null=True, blank=True)
+    versao = models.BigIntegerField(null=True, blank=True)
+    id_documento = models.BigIntegerField(null=True, blank=True)
+    nome_empresarial = models.TextField(null=True, blank=True)
+    valor_mobiliario = models.TextField(null=True, blank=True)
+    sigla_classe_acao_preferencial = models.TextField(null=True, blank=True)
+    classe_acao_preferencial = models.TextField(null=True, blank=True)
+    codigo_negociacao = models.TextField(null=True, blank=True)
+    composicao_bdr_unit = models.TextField(null=True, blank=True)
+    mercado = models.TextField(null=True, blank=True)
+    sigla_entidade_administradora = models.TextField(null=True, blank=True)
+    entidade_administradora = models.TextField(null=True, blank=True)
+    data_inicio_negociacao = models.TextField(null=True, blank=True)
+    data_fim_negociacao = models.TextField(null=True, blank=True)
+    segmento = models.TextField(null=True, blank=True)
+    data_inicio_listagem = models.TextField(null=True, blank=True)
+    data_fim_listagem = models.TextField(null=True, blank=True)
+    data_carga = models.DateTimeField(auto_now_add=True)
+    fonte = models.CharField(max_length=20, default='CVM')
+
+    class Meta:
+        db_table = 'rotinas_automaticas_fca_cia_aberta_valor_mobiliario'
+        verbose_name = 'FCA Valor Mobiliário - Companhia Aberta'
+        verbose_name_plural = 'FCA Valores Mobiliários - Companhias Abertas'
+
+    def __str__(self):
+        return f"{self.nome_empresarial} - {self.codigo_negociacao}"
+
+
 # ================== TABELAS CVM - FUNDOS IMOBILIÁRIOS ==================
 
 class InfAnualFiiGeral(models.Model):
@@ -384,6 +677,282 @@ class InfMensalFiiComplemento(models.Model):
 
     def __str__(self):
         return f"{self.cnpj_fundo_classe} - {self.data_referencia}"
+
+
+class InfAnualFiiAtivoAdquirido(models.Model):
+    """Tabela de ativos adquiridos de FII"""
+    cnpj_fundo_classe = models.TextField(null=True, blank=True)
+    data_referencia = models.TextField(null=True, blank=True)
+    versao = models.BigIntegerField(null=True, blank=True)
+    nome_ativo = models.TextField(null=True, blank=True)
+    objetivos = models.TextField(null=True, blank=True)
+    montante_investido = models.FloatField(null=True, blank=True)
+    origem_recursos = models.TextField(null=True, blank=True)
+    data_carga = models.DateTimeField(auto_now_add=True)
+    fonte = models.CharField(max_length=20, default='CVM')
+
+    class Meta:
+        db_table = 'rotinas_automaticas_inf_anual_fii_ativo_adquirido'
+        verbose_name = 'Informação Anual FII - Ativo Adquirido'
+        verbose_name_plural = 'Informações Anuais FII - Ativos Adquiridos'
+
+    def __str__(self):
+        return f"{self.cnpj_fundo_classe} - {self.nome_ativo}"
+
+
+class InfAnualFiiAtivoTransacao(models.Model):
+    """Tabela de transações de ativos de FII"""
+    cnpj_fundo_classe = models.TextField(null=True, blank=True)
+    data_referencia = models.TextField(null=True, blank=True)
+    versao = models.BigIntegerField(null=True, blank=True)
+    ativo_negociado = models.TextField(null=True, blank=True)
+    natureza_transacao = models.TextField(null=True, blank=True)
+    data_transacao = models.TextField(null=True, blank=True)
+    valor_envolvido = models.FloatField(null=True, blank=True)
+    data_assembleia = models.TextField(null=True, blank=True)
+    contraparte = models.TextField(null=True, blank=True)
+    data_carga = models.DateTimeField(auto_now_add=True)
+    fonte = models.CharField(max_length=20, default='CVM')
+
+    class Meta:
+        db_table = 'rotinas_automaticas_inf_anual_fii_ativo_transacao'
+        verbose_name = 'Informação Anual FII - Ativo Transação'
+        verbose_name_plural = 'Informações Anuais FII - Ativos Transações'
+
+    def __str__(self):
+        return f"{self.cnpj_fundo_classe} - {self.ativo_negociado}"
+
+
+class InfAnualFiiComplemento(models.Model):
+    """Tabela de informações complementares de FII"""
+    cnpj_fundo_classe = models.TextField(null=True, blank=True)
+    data_referencia = models.TextField(null=True, blank=True)
+    versao = models.BigIntegerField(null=True, blank=True)
+    nome_gestor = models.TextField(null=True, blank=True)
+    cnpj_gestor = models.TextField(null=True, blank=True)
+    endereco_gestor = models.TextField(null=True, blank=True)
+    telefone_gestor = models.TextField(null=True, blank=True)
+    nome_custodiante = models.TextField(null=True, blank=True)
+    cnpj_custodiante = models.TextField(null=True, blank=True)
+    endereco_custodiante = models.TextField(null=True, blank=True)
+    telefone_custodiante = models.TextField(null=True, blank=True)
+    nome_auditor_independente = models.TextField(null=True, blank=True)
+    cnpj_auditor_independente = models.TextField(null=True, blank=True)
+    endereco_auditor_independente = models.TextField(null=True, blank=True)
+    telefone_auditor_independente = models.TextField(null=True, blank=True)
+    nome_formador_mercado = models.TextField(null=True, blank=True)
+    cnpj_formador_mercado = models.TextField(null=True, blank=True)
+    endereco_formador_mercado = models.TextField(null=True, blank=True)
+    telefone_formador_mercado = models.TextField(null=True, blank=True)
+    nome_distribuidor_cotas = models.TextField(null=True, blank=True)
+    cnpj_distribuidor_cotas = models.TextField(null=True, blank=True)
+    endereco_distribuidor_cotas = models.TextField(null=True, blank=True)
+    telefone_distribuidor_cotas = models.TextField(null=True, blank=True)
+    nome_consultor_especializado = models.TextField(null=True, blank=True)
+    cnpj_consultor_especializado = models.TextField(null=True, blank=True)
+    endereco_consultor_especializado = models.TextField(null=True, blank=True)
+    telefone_consultor_especializado = models.TextField(null=True, blank=True)
+    nome_empresa_locacao = models.TextField(null=True, blank=True)
+    cnpj_empresa_locacao = models.TextField(null=True, blank=True)
+    endereco_empresa_locacao = models.TextField(null=True, blank=True)
+    telefone_empresa_locacao = models.TextField(null=True, blank=True)
+    programa_investimentos_exercicio_seguinte = models.TextField(null=True, blank=True)
+    resultado_exercicio_findo = models.TextField(null=True, blank=True)
+    conjuntura_economica_periodo_findo = models.TextField(null=True, blank=True)
+    perspectiva_periodo_seguinte = models.TextField(null=True, blank=True)
+    criterios_avaliacao = models.TextField(null=True, blank=True)
+    analise_impacto_perda_processos_sigilosos = models.TextField(null=True, blank=True)
+    endereco_fisico_documentos_assembleia_geral = models.TextField(null=True, blank=True)
+    endereco_eletronico_documentos_assembleia_geral = models.TextField(null=True, blank=True)
+    meio_comunicacao_cotistas = models.TextField(null=True, blank=True)
+    regras_participacao_cotistas_assembleia_geral = models.TextField(null=True, blank=True)
+    pratica_assembleia_meio_eletronico = models.TextField(null=True, blank=True)
+    politica_remuneracao = models.TextField(null=True, blank=True)
+    valor_pago_ano_referencia = models.FloatField(null=True, blank=True)
+    percentual_patrimonio_contabil = models.FloatField(null=True, blank=True)
+    percentual_patrimonio_valor_mercado = models.FloatField(null=True, blank=True)
+    politica_divulgacao_fato_relevante = models.TextField(null=True, blank=True)
+    politica_negociacao_cotas = models.TextField(null=True, blank=True)
+    politica_exercicio_direito_voto = models.TextField(null=True, blank=True)
+    responsaveis_politica_divulgacao = models.TextField(null=True, blank=True)
+    regras_prazos_chamada_capital = models.TextField(null=True, blank=True)
+    link_download_anexo = models.TextField(null=True, blank=True)
+    data_carga = models.DateTimeField(auto_now_add=True)
+    fonte = models.CharField(max_length=20, default='CVM')
+
+    class Meta:
+        db_table = 'rotinas_automaticas_inf_anual_fii_complemento'
+        verbose_name = 'Informação Anual FII - Complemento'
+        verbose_name_plural = 'Informações Anuais FII - Complementos'
+
+    def __str__(self):
+        return f"{self.cnpj_fundo_classe} - {self.data_referencia}"
+
+
+class InfAnualFiiDiretorResponsavel(models.Model):
+    """Tabela de diretores responsáveis de FII"""
+    cnpj_fundo_classe = models.TextField(null=True, blank=True)
+    data_referencia = models.TextField(null=True, blank=True)
+    versao = models.BigIntegerField(null=True, blank=True)
+    nome_diretor_responsavel = models.TextField(null=True, blank=True)
+    idade = models.IntegerField(null=True, blank=True)
+    cpf = models.TextField(null=True, blank=True)
+    profissao = models.TextField(null=True, blank=True)
+    email = models.TextField(null=True, blank=True)
+    formacao_academica = models.TextField(null=True, blank=True)
+    quantidade_cotas_fii_detidas = models.FloatField(null=True, blank=True)
+    quantidade_cotas_fii_compradas = models.FloatField(null=True, blank=True)
+    quantidade_cotas_fii_vendidas = models.FloatField(null=True, blank=True)
+    data_inicio = models.TextField(null=True, blank=True)
+    condenacao_criminal = models.TextField(null=True, blank=True)
+    condenacao_processo_cvm = models.TextField(null=True, blank=True)
+    data_carga = models.DateTimeField(auto_now_add=True)
+    fonte = models.CharField(max_length=20, default='CVM')
+
+    class Meta:
+        db_table = 'rotinas_automaticas_inf_anual_fii_diretor_responsavel'
+        verbose_name = 'Informação Anual FII - Diretor Responsável'
+        verbose_name_plural = 'Informações Anuais FII - Diretores Responsáveis'
+
+    def __str__(self):
+        return f"{self.cnpj_fundo_classe} - {self.nome_diretor_responsavel}"
+
+
+class InfAnualFiiDistribuicaoCotistas(models.Model):
+    """Tabela de distribuição de cotistas de FII"""
+    cnpj_fundo_classe = models.TextField(null=True, blank=True)
+    data_referencia = models.TextField(null=True, blank=True)
+    versao = models.BigIntegerField(null=True, blank=True)
+    faixa_numero_cotas = models.TextField(null=True, blank=True)
+    faixa_percentual_cotas = models.TextField(null=True, blank=True)
+    numero_cotistas = models.IntegerField(null=True, blank=True)
+    percentual_cotistas = models.FloatField(null=True, blank=True)
+    numero_cotas = models.FloatField(null=True, blank=True)
+    percentual_cotas = models.FloatField(null=True, blank=True)
+    data_carga = models.DateTimeField(auto_now_add=True)
+    fonte = models.CharField(max_length=20, default='CVM')
+
+    class Meta:
+        db_table = 'rotinas_automaticas_inf_anual_fii_distribuicao_cotistas'
+        verbose_name = 'Informação Anual FII - Distribuição Cotistas'
+        verbose_name_plural = 'Informações Anuais FII - Distribuições Cotistas'
+
+    def __str__(self):
+        return f"{self.cnpj_fundo_classe} - {self.faixa_numero_cotas}"
+
+
+class InfAnualFiiExperienciaProfissional(models.Model):
+    """Tabela de experiência profissional de FII"""
+    cnpj_fundo_classe = models.TextField(null=True, blank=True)
+    data_referencia = models.TextField(null=True, blank=True)
+    versao = models.BigIntegerField(null=True, blank=True)
+    nome_diretor_responsavel = models.TextField(null=True, blank=True)
+    descricao_experiencia_profissional = models.TextField(null=True, blank=True)
+    data_carga = models.DateTimeField(auto_now_add=True)
+    fonte = models.CharField(max_length=20, default='CVM')
+
+    class Meta:
+        db_table = 'rotinas_automaticas_inf_anual_fii_experiencia_profissional'
+        verbose_name = 'Informação Anual FII - Experiência Profissional'
+        verbose_name_plural = 'Informações Anuais FII - Experiências Profissionais'
+
+    def __str__(self):
+        return f"{self.cnpj_fundo_classe} - {self.nome_diretor_responsavel}"
+
+
+class InfAnualFiiPrestadorServico(models.Model):
+    """Tabela de prestadores de serviço de FII"""
+    cnpj_fundo_classe = models.TextField(null=True, blank=True)
+    data_referencia = models.TextField(null=True, blank=True)
+    versao = models.BigIntegerField(null=True, blank=True)
+    tipo_prestador = models.TextField(null=True, blank=True)
+    cnpj_prestador = models.TextField(null=True, blank=True)
+    nome_prestador = models.TextField(null=True, blank=True)
+    data_carga = models.DateTimeField(auto_now_add=True)
+    fonte = models.CharField(max_length=20, default='CVM')
+
+    class Meta:
+        db_table = 'rotinas_automaticas_inf_anual_fii_prestador_servico'
+        verbose_name = 'Informação Anual FII - Prestador Serviço'
+        verbose_name_plural = 'Informações Anuais FII - Prestadores Serviços'
+
+    def __str__(self):
+        return f"{self.cnpj_fundo_classe} - {self.nome_prestador}"
+
+
+class InfAnualFiiProcesso(models.Model):
+    """Tabela de processos de FII"""
+    cnpj_fundo_classe = models.TextField(null=True, blank=True)
+    data_referencia = models.TextField(null=True, blank=True)
+    versao = models.BigIntegerField(null=True, blank=True)
+    esfera = models.TextField(null=True, blank=True)
+    numero_processo = models.TextField(null=True, blank=True)
+    instancia = models.TextField(null=True, blank=True)
+    data_inicio = models.TextField(null=True, blank=True)
+    polo_ativo = models.TextField(null=True, blank=True)
+    polo_passivo = models.TextField(null=True, blank=True)
+    resumo_objeto = models.TextField(null=True, blank=True)
+    valor_estimado = models.FloatField(null=True, blank=True)
+    expectativa_resultado = models.TextField(null=True, blank=True)
+    probabilidade_perda = models.TextField(null=True, blank=True)
+    valor_provisionado = models.FloatField(null=True, blank=True)
+    data_carga = models.DateTimeField(auto_now_add=True)
+    fonte = models.CharField(max_length=20, default='CVM')
+
+    class Meta:
+        db_table = 'rotinas_automaticas_inf_anual_fii_processo'
+        verbose_name = 'Informação Anual FII - Processo'
+        verbose_name_plural = 'Informações Anuais FII - Processos'
+
+    def __str__(self):
+        return f"{self.cnpj_fundo_classe} - {self.numero_processo}"
+
+
+class InfAnualFiiProcessoSemelhante(models.Model):
+    """Tabela de processos semelhantes de FII"""
+    cnpj_fundo_classe = models.TextField(null=True, blank=True)
+    data_referencia = models.TextField(null=True, blank=True)
+    versao = models.BigIntegerField(null=True, blank=True)
+    numero_processo_origem = models.TextField(null=True, blank=True)
+    numero_processo_semelhante = models.TextField(null=True, blank=True)
+    instancia = models.TextField(null=True, blank=True)
+    data_inicio = models.TextField(null=True, blank=True)
+    polo_ativo = models.TextField(null=True, blank=True)
+    polo_passivo = models.TextField(null=True, blank=True)
+    resumo_objeto = models.TextField(null=True, blank=True)
+    data_carga = models.DateTimeField(auto_now_add=True)
+    fonte = models.CharField(max_length=20, default='CVM')
+
+    class Meta:
+        db_table = 'rotinas_automaticas_inf_anual_fii_processo_semelhante'
+        verbose_name = 'Informação Anual FII - Processo Semelhante'
+        verbose_name_plural = 'Informações Anuais FII - Processos Semelhantes'
+
+    def __str__(self):
+        return f"{self.cnpj_fundo_classe} - {self.numero_processo_origem}"
+
+
+class InfAnualFiiRepresentanteCotista(models.Model):
+    """Tabela de representantes de cotistas de FII"""
+    cnpj_fundo_classe = models.TextField(null=True, blank=True)
+    data_referencia = models.TextField(null=True, blank=True)
+    versao = models.BigIntegerField(null=True, blank=True)
+    nome_representante_cotista = models.TextField(null=True, blank=True)
+    cpf = models.TextField(null=True, blank=True)
+    data_eleicao = models.TextField(null=True, blank=True)
+    data_posse = models.TextField(null=True, blank=True)
+    data_fim_mandato = models.TextField(null=True, blank=True)
+    quantidade_cotas_detidas = models.FloatField(null=True, blank=True)
+    data_carga = models.DateTimeField(auto_now_add=True)
+    fonte = models.CharField(max_length=20, default='CVM')
+
+    class Meta:
+        db_table = 'rotinas_automaticas_inf_anual_fii_representante_cotista'
+        verbose_name = 'Informação Anual FII - Representante Cotista'
+        verbose_name_plural = 'Informações Anuais FII - Representantes Cotistas'
+
+    def __str__(self):
+        return f"{self.cnpj_fundo_classe} - {self.nome_representante_cotista}"
 
 
 # ================== TABELAS DE CONTROLE E METADADOS ==================
@@ -1249,3 +1818,544 @@ class LogScheduler(models.Model):
     
     def __str__(self):
         return f"[{self.nivel}] {self.componente} - {self.mensagem[:100]}"
+
+
+# ================== TABELAS CVM - VLMO (Valor Mobiliário) ==================
+
+class VlmoCiaAbertaCon(models.Model):
+    """Tabela VLMO - Valor Mobiliário Consolidado de Companhias Abertas"""
+    cnpj_companhia = models.TextField(null=True, blank=True)
+    nome_companhia = models.TextField(null=True, blank=True)
+    data_referencia = models.TextField(null=True, blank=True)
+    versao = models.IntegerField(null=True, blank=True)
+    tipo_empresa = models.TextField(null=True, blank=True)
+    empresa = models.TextField(null=True, blank=True)
+    tipo_cargo = models.TextField(null=True, blank=True)
+    tipo_movimentacao = models.TextField(null=True, blank=True)
+    descricao_movimentacao = models.TextField(null=True, blank=True)
+    tipo_operacao = models.TextField(null=True, blank=True)
+    tipo_ativo = models.TextField(null=True, blank=True)
+    caracteristica_valor_mobiliario = models.TextField(null=True, blank=True)
+    intermediario = models.TextField(null=True, blank=True)
+    data_movimentacao = models.TextField(null=True, blank=True)
+    quantidade = models.FloatField(null=True, blank=True)
+    preco_unitario = models.FloatField(null=True, blank=True)
+    volume = models.FloatField(null=True, blank=True)
+    data_carga = models.DateTimeField(auto_now_add=True)
+    fonte = models.CharField(max_length=20, default='CVM')
+
+    class Meta:
+        db_table = 'rotinas_automaticas_vlmo_cia_aberta_con'
+        verbose_name = 'VLMO Cia Aberta Consolidado'
+        verbose_name_plural = 'VLMO Cia Aberta Consolidados'
+
+    def __str__(self):
+        return f"{self.nome_companhia} - {self.data_referencia}"
+
+
+# ================== TABELAS CVM - ITR (Informações Trimestrais) ==================
+
+class ItrCiaAbertaBpaCon(models.Model):
+    """Tabela ITR - Balanço Patrimonial Ativo Consolidado"""
+    cnpj_cia = models.TextField(null=True, blank=True)
+    dt_refer = models.TextField(null=True, blank=True)
+    versao = models.IntegerField(null=True, blank=True)
+    denom_cia = models.TextField(null=True, blank=True)
+    cd_cvm = models.TextField(null=True, blank=True)
+    grupo_dfp = models.TextField(null=True, blank=True)
+    moeda = models.TextField(null=True, blank=True)
+    escala_moeda = models.TextField(null=True, blank=True)
+    ordem_exerc = models.TextField(null=True, blank=True)
+    dt_fim_exerc = models.TextField(null=True, blank=True)
+    cd_conta = models.TextField(null=True, blank=True)
+    ds_conta = models.TextField(null=True, blank=True)
+    vl_conta = models.FloatField(null=True, blank=True)
+    st_conta_fixa = models.TextField(null=True, blank=True)
+    data_carga = models.DateTimeField(auto_now_add=True)
+    fonte = models.CharField(max_length=20, default='CVM')
+
+    class Meta:
+        db_table = 'rotinas_automaticas_itr_cia_aberta_bpa_con'
+        verbose_name = 'ITR BPA Consolidado'
+        verbose_name_plural = 'ITR BPA Consolidados'
+
+    def __str__(self):
+        return f"{self.denom_cia} - {self.dt_refer}"
+
+
+class ItrCiaAbertaBpaInd(models.Model):
+    """Tabela ITR - Balanço Patrimonial Ativo Individual"""
+    cnpj_cia = models.TextField(null=True, blank=True)
+    dt_refer = models.TextField(null=True, blank=True)
+    versao = models.IntegerField(null=True, blank=True)
+    denom_cia = models.TextField(null=True, blank=True)
+    cd_cvm = models.TextField(null=True, blank=True)
+    grupo_dfp = models.TextField(null=True, blank=True)
+    moeda = models.TextField(null=True, blank=True)
+    escala_moeda = models.TextField(null=True, blank=True)
+    ordem_exerc = models.TextField(null=True, blank=True)
+    dt_fim_exerc = models.TextField(null=True, blank=True)
+    cd_conta = models.TextField(null=True, blank=True)
+    ds_conta = models.TextField(null=True, blank=True)
+    vl_conta = models.FloatField(null=True, blank=True)
+    st_conta_fixa = models.TextField(null=True, blank=True)
+    data_carga = models.DateTimeField(auto_now_add=True)
+    fonte = models.CharField(max_length=20, default='CVM')
+
+    class Meta:
+        db_table = 'rotinas_automaticas_itr_cia_aberta_bpa_ind'
+        verbose_name = 'ITR BPA Individual'
+        verbose_name_plural = 'ITR BPA Individuais'
+
+    def __str__(self):
+        return f"{self.denom_cia} - {self.dt_refer}"
+
+
+class ItrCiaAbertaBppCon(models.Model):
+    """Tabela ITR - Balanço Patrimonial Passivo Consolidado"""
+    cnpj_cia = models.TextField(null=True, blank=True)
+    dt_refer = models.TextField(null=True, blank=True)
+    versao = models.IntegerField(null=True, blank=True)
+    denom_cia = models.TextField(null=True, blank=True)
+    cd_cvm = models.TextField(null=True, blank=True)
+    grupo_dfp = models.TextField(null=True, blank=True)
+    moeda = models.TextField(null=True, blank=True)
+    escala_moeda = models.TextField(null=True, blank=True)
+    ordem_exerc = models.TextField(null=True, blank=True)
+    dt_fim_exerc = models.TextField(null=True, blank=True)
+    cd_conta = models.TextField(null=True, blank=True)
+    ds_conta = models.TextField(null=True, blank=True)
+    vl_conta = models.FloatField(null=True, blank=True)
+    st_conta_fixa = models.TextField(null=True, blank=True)
+    data_carga = models.DateTimeField(auto_now_add=True)
+    fonte = models.CharField(max_length=20, default='CVM')
+
+    class Meta:
+        db_table = 'rotinas_automaticas_itr_cia_aberta_bpp_con'
+        verbose_name = 'ITR BPP Consolidado'
+        verbose_name_plural = 'ITR BPP Consolidados'
+
+    def __str__(self):
+        return f"{self.denom_cia} - {self.dt_refer}"
+
+
+class ItrCiaAbertaDraCon(models.Model):
+    """Tabela ITR - Demonstração do Resultado Abrangente Consolidado"""
+    cnpj_cia = models.TextField(null=True, blank=True)
+    dt_refer = models.TextField(null=True, blank=True)
+    versao = models.IntegerField(null=True, blank=True)
+    denom_cia = models.TextField(null=True, blank=True)
+    cd_cvm = models.TextField(null=True, blank=True)
+    grupo_dfp = models.TextField(null=True, blank=True)
+    moeda = models.TextField(null=True, blank=True)
+    escala_moeda = models.TextField(null=True, blank=True)
+    ordem_exerc = models.TextField(null=True, blank=True)
+    dt_fim_exerc = models.TextField(null=True, blank=True)
+    cd_conta = models.TextField(null=True, blank=True)
+    ds_conta = models.TextField(null=True, blank=True)
+    vl_conta = models.FloatField(null=True, blank=True)
+    st_conta_fixa = models.TextField(null=True, blank=True)
+    data_carga = models.DateTimeField(auto_now_add=True)
+    fonte = models.CharField(max_length=20, default='CVM')
+
+    class Meta:
+        db_table = 'rotinas_automaticas_itr_cia_aberta_dra_con'
+        verbose_name = 'ITR DRA Consolidado'
+        verbose_name_plural = 'ITR DRA Consolidados'
+
+    def __str__(self):
+        return f"{self.denom_cia} - {self.dt_refer}"
+
+
+class ItrCiaAbertaDvaConInd(models.Model):
+    """Tabela ITR - Demonstração do Valor Adicionado Consolidado e Individual"""
+    cnpj_cia = models.TextField(null=True, blank=True)
+    dt_refer = models.TextField(null=True, blank=True)
+    versao = models.IntegerField(null=True, blank=True)
+    denom_cia = models.TextField(null=True, blank=True)
+    cd_cvm = models.TextField(null=True, blank=True)
+    grupo_dfp = models.TextField(null=True, blank=True)
+    moeda = models.TextField(null=True, blank=True)
+    escala_moeda = models.TextField(null=True, blank=True)
+    ordem_exerc = models.TextField(null=True, blank=True)
+    dt_fim_exerc = models.TextField(null=True, blank=True)
+    cd_conta = models.TextField(null=True, blank=True)
+    ds_conta = models.TextField(null=True, blank=True)
+    vl_conta = models.FloatField(null=True, blank=True)
+    st_conta_fixa = models.TextField(null=True, blank=True)
+    data_carga = models.DateTimeField(auto_now_add=True)
+    fonte = models.CharField(max_length=20, default='CVM')
+
+    class Meta:
+        db_table = 'rotinas_automaticas_itr_cia_aberta_dva_con_ind'
+        verbose_name = 'ITR DVA Consolidado/Individual'
+        verbose_name_plural = 'ITR DVA Consolidados/Individuais'
+
+    def __str__(self):
+        return f"{self.denom_cia} - {self.dt_refer}"
+
+
+# ================== MODELOS IPE, OFERTA E FRE ==================
+
+class IpeCiaAberta(models.Model):
+    """Tabela IPE - Informações sobre Política de Execução"""
+    cnpj_companhia = models.TextField(null=True, blank=True)
+    nome_companhia = models.TextField(null=True, blank=True)
+    codigo_cvm = models.IntegerField(null=True, blank=True)
+    data_referencia = models.TextField(null=True, blank=True)
+    categoria = models.TextField(null=True, blank=True)
+    tipo = models.TextField(null=True, blank=True)
+    especie = models.TextField(null=True, blank=True)
+    assunto = models.TextField(null=True, blank=True)
+    data_entrega = models.TextField(null=True, blank=True)
+    tipo_apresentacao = models.TextField(null=True, blank=True)
+    protocolo_entrega = models.TextField(null=True, blank=True)
+    versao = models.IntegerField(null=True, blank=True)
+    link_download = models.TextField(null=True, blank=True)
+    data_carga = models.DateTimeField(auto_now_add=True)
+    fonte = models.CharField(max_length=20, default='CVM')
+
+    class Meta:
+        db_table = 'rotinas_automaticas_ipe_cia_aberta'
+        verbose_name = 'IPE Cia Aberta'
+        verbose_name_plural = 'IPE Cia Aberta'
+
+    def __str__(self):
+        return f"{self.nome_companhia} - {self.data_referencia}"
+
+
+class OfertaDistribuicao(models.Model):
+    """Tabela Oferta Distribuição"""
+    numero_processo = models.TextField(null=True, blank=True)
+    numero_registro_oferta = models.TextField(null=True, blank=True)
+    tipo_oferta = models.TextField(null=True, blank=True)
+    tipo_componente_oferta_mista = models.TextField(null=True, blank=True)
+    tipo_ativo = models.TextField(null=True, blank=True)
+    cnpj_emissor = models.TextField(null=True, blank=True)
+    nome_emissor = models.TextField(null=True, blank=True)
+    cnpj_lider = models.TextField(null=True, blank=True)
+    nome_lider = models.TextField(null=True, blank=True)
+    nome_vendedor = models.TextField(null=True, blank=True)
+    cnpj_ofertante = models.TextField(null=True, blank=True)
+    nome_ofertante = models.TextField(null=True, blank=True)
+    rito_oferta = models.TextField(null=True, blank=True)
+    modalidade_oferta = models.TextField(null=True, blank=True)
+    modalidade_registro = models.TextField(null=True, blank=True)
+    modalidade_dispensa_registro = models.TextField(null=True, blank=True)
+    data_abertura_processo = models.TextField(null=True, blank=True)
+    data_protocolo = models.TextField(null=True, blank=True)
+    data_dispensa_oferta = models.TextField(null=True, blank=True)
+    data_registro_oferta = models.TextField(null=True, blank=True)
+    data_inicio_oferta = models.TextField(null=True, blank=True)
+    data_encerramento_oferta = models.TextField(null=True, blank=True)
+    emissao = models.TextField(null=True, blank=True)
+    classe_ativo = models.TextField(null=True, blank=True)
+    serie = models.TextField(null=True, blank=True)
+    especie_ativo = models.TextField(null=True, blank=True)
+    forma_ativo = models.TextField(null=True, blank=True)
+    data_emissao = models.TextField(null=True, blank=True)
+    data_vencimento = models.TextField(null=True, blank=True)
+    quantidade_sem_lote_suplementar = models.FloatField(null=True, blank=True)
+    quantidade_no_lote_suplementar = models.FloatField(null=True, blank=True)
+    quantidade_total = models.FloatField(null=True, blank=True)
+    preco_unitario = models.FloatField(null=True, blank=True)
+    valor_total = models.FloatField(null=True, blank=True)
+    oferta_inicial = models.TextField(null=True, blank=True)
+    oferta_incentivo_fiscal = models.TextField(null=True, blank=True)
+    oferta_regime_fiduciario = models.TextField(null=True, blank=True)
+    atualizacao_monetaria = models.TextField(null=True, blank=True)
+    juros = models.TextField(null=True, blank=True)
+    projeto_audiovisual = models.TextField(null=True, blank=True)
+    tipo_societario_emissor = models.TextField(null=True, blank=True)
+    tipo_fundo_investimento = models.TextField(null=True, blank=True)
+    ultimo_comunicado = models.TextField(null=True, blank=True)
+    data_comunicado = models.TextField(null=True, blank=True)
+    # Campos de número e quantidade de investidores
+    nr_pessoa_fisica = models.IntegerField(null=True, blank=True)
+    qtd_pessoa_fisica = models.FloatField(null=True, blank=True)
+    nr_clube_investimento = models.IntegerField(null=True, blank=True)
+    qtd_clube_investimento = models.FloatField(null=True, blank=True)
+    nr_fundos_investimento = models.IntegerField(null=True, blank=True)
+    qtd_fundos_investimento = models.FloatField(null=True, blank=True)
+    nr_entidade_previdencia_privada = models.IntegerField(null=True, blank=True)
+    qtd_entidade_previdencia_privada = models.FloatField(null=True, blank=True)
+    nr_companhia_seguradora = models.IntegerField(null=True, blank=True)
+    qtd_companhia_seguradora = models.FloatField(null=True, blank=True)
+    nr_investidor_estrangeiro = models.IntegerField(null=True, blank=True)
+    qtd_investidor_estrangeiro = models.FloatField(null=True, blank=True)
+    nr_instit_intermed_partic_consorcio_distrib = models.IntegerField(null=True, blank=True)
+    qtd_instit_intermed_partic_consorcio_distrib = models.FloatField(null=True, blank=True)
+    nr_instit_financ_emissora_partic_consorcio = models.IntegerField(null=True, blank=True)
+    qtd_instit_financ_emissora_partic_consorcio = models.FloatField(null=True, blank=True)
+    nr_demais_instit_financ = models.IntegerField(null=True, blank=True)
+    qtd_demais_instit_financ = models.FloatField(null=True, blank=True)
+    nr_demais_pessoa_juridica_emissora_partic_consorcio = models.IntegerField(null=True, blank=True)
+    qtd_demais_pessoa_juridica_emissora_partic_consorcio = models.FloatField(null=True, blank=True)
+    nr_demais_pessoa_juridica = models.IntegerField(null=True, blank=True)
+    qtd_demais_pessoa_juridica = models.FloatField(null=True, blank=True)
+    nr_soc_adm_emp_prop_demais_pess_jurid_emiss_partic_consorcio = models.IntegerField(null=True, blank=True)
+    qdt_soc_adm_emp_prop_demais_pess_jurid_emiss_partic_consorcio = models.FloatField(null=True, blank=True)
+    nr_outros = models.IntegerField(null=True, blank=True)
+    qtd_outros = models.FloatField(null=True, blank=True)
+    qtd_cli_pessoa_fisica = models.FloatField(null=True, blank=True)
+    qtd_cli_pessoa_juridica = models.FloatField(null=True, blank=True)
+    qtd_cli_pessoa_juridica_ligada_adm = models.FloatField(null=True, blank=True)
+    qt_d_cli_demais_pessoa_juridica = models.FloatField(null=True, blank=True)
+    qtd_cli_investidor_estrangeiro = models.FloatField(null=True, blank=True)
+    qtd_cli_soc_adm_emp_prop_demais_pess_jurid_emiss_partic_consorcio = models.FloatField(null=True, blank=True, db_column='qtd_cli_soc_adm_emp_prop_demais_pess_jurid_emiss_part_cons')
+    data_carga = models.DateTimeField(auto_now_add=True)
+    fonte = models.CharField(max_length=20, default='CVM')
+
+    class Meta:
+        db_table = 'rotinas_automaticas_oferta_distribuicao'
+        verbose_name = 'Oferta Distribuição'
+        verbose_name_plural = 'Ofertas Distribuição'
+
+    def __str__(self):
+        return f"{self.nome_emissor} - {self.numero_processo}"
+
+
+class FreCiaAberta(models.Model):
+    """Tabela FRE - Formulário de Referência (Principal)"""
+    cnpj_cia = models.TextField(null=True, blank=True)
+    dt_refer = models.TextField(null=True, blank=True)
+    versao = models.IntegerField(null=True, blank=True)
+    denom_cia = models.TextField(null=True, blank=True)
+    cd_cvm = models.TextField(null=True, blank=True)
+    categ_doc = models.TextField(null=True, blank=True)
+    id_doc = models.TextField(null=True, blank=True)
+    dt_receb = models.TextField(null=True, blank=True)
+    link_doc = models.TextField(null=True, blank=True)
+    data_carga = models.DateTimeField(auto_now_add=True)
+    fonte = models.CharField(max_length=20, default='CVM')
+
+    class Meta:
+        db_table = 'rotinas_automaticas_fre_cia_aberta'
+        verbose_name = 'FRE Cia Aberta'
+        verbose_name_plural = 'FRE Cia Aberta'
+
+    def __str__(self):
+        return f"{self.denom_cia} - {self.dt_refer}"
+
+
+class OfertaResolucao160(models.Model):
+    """Tabela Oferta Resolução 160"""
+    numero_requerimento = models.TextField(null=True, blank=True)
+    rito_requerimento = models.TextField(null=True, blank=True)
+    numero_processo = models.TextField(null=True, blank=True)
+    data_requerimento = models.TextField(null=True, blank=True)
+    data_registro = models.TextField(null=True, blank=True)
+    data_encerramento = models.TextField(null=True, blank=True)
+    status_requerimento = models.TextField(null=True, blank=True)
+    valor_mobiliario = models.TextField(null=True, blank=True)
+    tipo_requerimento = models.TextField(null=True, blank=True)
+    bookbuilding = models.TextField(null=True, blank=True)
+    cnpj_emissor = models.TextField(null=True, blank=True)
+    nome_emissor = models.TextField(null=True, blank=True)
+    cnpj_lider = models.TextField(null=True, blank=True)
+    nome_lider = models.TextField(null=True, blank=True)
+    grupo_coordenador = models.TextField(null=True, blank=True)
+    tipo_oferta = models.TextField(null=True, blank=True)
+    emissao = models.TextField(null=True, blank=True)
+    qtde_total_registrada = models.FloatField(null=True, blank=True)
+    valor_total_registrado = models.FloatField(null=True, blank=True)
+    oferta_inicial = models.TextField(null=True, blank=True)
+    oferta_vasos_comunicantes = models.TextField(null=True, blank=True)
+    publico_alvo = models.TextField(null=True, blank=True)
+    reabertura_serie = models.TextField(null=True, blank=True)
+    titulo_classificado_como_sustentavel = models.TextField(null=True, blank=True)
+    titulo_padronizado = models.TextField(null=True, blank=True)
+    destinacao_recursos = models.TextField(null=True, blank=True)
+    data_deliberacao_aprovou_oferta = models.TextField(null=True, blank=True)
+    mercado_negociacao = models.TextField(null=True, blank=True)
+    tipo_lastro = models.TextField(null=True, blank=True)
+    regime_fiduciario = models.TextField(null=True, blank=True)
+    ativos_alvo = models.TextField(null=True, blank=True)
+    descricao_garantias = models.TextField(null=True, blank=True)
+    descricao_lastro = models.TextField(null=True, blank=True)
+    identificacao_devedores_coobrigados = models.TextField(null=True, blank=True)
+    possibilidade_revolvencia = models.TextField(null=True, blank=True)
+    fidc_nao_padronizado = models.TextField(null=True, blank=True)
+    titulo_incentivado = models.TextField(null=True, blank=True)
+    regime_distribuicao = models.TextField(null=True, blank=True)
+    tipo_societario = models.TextField(null=True, blank=True)
+    administrador = models.TextField(null=True, blank=True)
+    gestor = models.TextField(null=True, blank=True)
+    agente_fiduciario = models.TextField(null=True, blank=True)
+    escriturador = models.TextField(null=True, blank=True)
+    custodiante = models.TextField(null=True, blank=True)
+    avaliador_risco = models.TextField(null=True, blank=True)
+    processo_sei = models.TextField(null=True, blank=True)
+    endereco_emissor_rede_mundial_computadores = models.TextField(null=True, blank=True)
+    num_invest_pessoa_natural = models.FloatField(null=True, blank=True)
+    qtde_vm_pessoa_natural = models.FloatField(null=True, blank=True)
+    num_invest_clube_investimento = models.FloatField(null=True, blank=True)
+    qtde_vm_clube_investimento = models.FloatField(null=True, blank=True)
+    num_invest_fundos_investimento = models.FloatField(null=True, blank=True)
+    qtde_vm_fundos_investimento = models.FloatField(null=True, blank=True)
+    num_invest_entidade_previdencia_privada = models.FloatField(null=True, blank=True)
+    qtde_vm_entidade_previdencia_privada = models.FloatField(null=True, blank=True)
+    num_invest_companhia_seguradora = models.FloatField(null=True, blank=True)
+    qtde_vm_companhia_seguradora = models.FloatField(null=True, blank=True)
+    num_invest_investidor_estrangeiro = models.FloatField(null=True, blank=True)
+    qtde_vm_investidor_estrangeiro = models.FloatField(null=True, blank=True)
+    num_invest_instit_intermed_partic_consorcio_distrib = models.FloatField(null=True, blank=True)
+    qtde_vm_instit_intermed_partic_consorcio_distrib = models.FloatField(null=True, blank=True)
+    num_invest_instit_financ_emissora_partic_consorcio = models.FloatField(null=True, blank=True)
+    qtde_vm_instit_financ_emissora_partic_consorcio = models.FloatField(null=True, blank=True)
+    num_invest_demais_instit_financ = models.FloatField(null=True, blank=True)
+    qtde_vm_demais_instit_financ = models.FloatField(null=True, blank=True)
+    num_invest_demais_pessoa_juridica_emissora_partic_consorcio = models.FloatField(null=True, blank=True)
+    qtde_vm_demais_pessoa_juridica_emissora_partic_consorcio = models.FloatField(null=True, blank=True)
+    num_invest_demais_pessoa_juridica = models.FloatField(null=True, blank=True)
+    qtde_vm_demais_pessoa_juridica = models.FloatField(null=True, blank=True)
+    num_invest_soc_adm_emp_prop_demais_pess_jurid_emiss_partic_consorcio = models.FloatField(null=True, blank=True, db_column='num_invest_soc_adm_emp_prop_demais_pess_jurid_emiss_partic_con')
+    qdte_vm_soc_adm_emp_prop_demais_pess_jurid_emiss_partic_consorcio = models.FloatField(null=True, blank=True, db_column='qdte_vm_soc_adm_emp_prop_demais_pess_jurid_emiss_partic_consor')
+    data_carga = models.DateTimeField(auto_now_add=True)
+    fonte = models.CharField(max_length=20, default='CVM')
+
+    class Meta:
+        db_table = 'rotinas_automaticas_oferta_resolucao_160'
+        verbose_name = 'Oferta Resolução 160'
+        verbose_name_plural = 'Ofertas Resolução 160'
+
+    def __str__(self):
+        return f"{self.nome_emissor} - {self.numero_requerimento}"
+
+
+# ================== MODELOS FRE ESPECÍFICOS ==================
+
+class FreCiaAbertaAcaoEntregue(models.Model):
+    """Tabela FRE - Ação Entregue"""
+    cnpj_companhia = models.TextField(null=True, blank=True)
+    data_referencia = models.TextField(null=True, blank=True)
+    versao = models.TextField(null=True, blank=True)
+    id_documento = models.TextField(null=True, blank=True)
+    nome_companhia = models.TextField(null=True, blank=True)
+    data_inicio_exercicio_social = models.TextField(null=True, blank=True)
+    data_fim_exercicio_social = models.TextField(null=True, blank=True)
+    orgao_administracao = models.TextField(null=True, blank=True)
+    quantidade_total_membros = models.FloatField(null=True, blank=True)
+    quantidade_membros_remunerados = models.FloatField(null=True, blank=True)
+    quantidade_acoes = models.FloatField(null=True, blank=True)
+    preco_medio_ponderado_aquisicao = models.FloatField(null=True, blank=True)
+    preco_medio_ponderado_mercado = models.FloatField(null=True, blank=True)
+    valor_diferenca_aquisicao_mercado = models.FloatField(null=True, blank=True)
+    data_carga = models.DateTimeField(auto_now_add=True)
+    fonte = models.CharField(max_length=20, default='CVM')
+
+    class Meta:
+        db_table = 'rotinas_automaticas_fre_cia_aberta_acao_entregue'
+        verbose_name = 'FRE Ação Entregue'
+        verbose_name_plural = 'FRE Ações Entregues'
+
+    def __str__(self):
+        return f"{self.nome_companhia} - {self.data_referencia}"
+
+
+class FreCiaAbertaAuditor(models.Model):
+    """Tabela FRE - Auditor"""
+    cnpj_companhia = models.TextField(null=True, blank=True)
+    data_referencia = models.TextField(null=True, blank=True)
+    versao = models.TextField(null=True, blank=True)
+    id_documento = models.TextField(null=True, blank=True)
+    nome_companhia = models.TextField(null=True, blank=True)
+    id_auditor = models.TextField(null=True, blank=True)
+    auditor = models.TextField(null=True, blank=True)
+    cpf_auditor = models.TextField(null=True, blank=True)
+    cnpj_auditor = models.TextField(null=True, blank=True)
+    codigo_cvm_auditor = models.TextField(null=True, blank=True)
+    tipo_origem_auditor = models.TextField(null=True, blank=True)
+    data_inicio_contratacao = models.TextField(null=True, blank=True)
+    data_fim_contratacao = models.TextField(null=True, blank=True)
+    data_inicio_prestacao_servico = models.TextField(null=True, blank=True)
+    servico_contratado = models.TextField(null=True, blank=True)
+    remuneracao_auditor = models.TextField(null=True, blank=True)
+    justificativa_substituicao = models.TextField(null=True, blank=True)
+    razao_apresentada = models.TextField(null=True, blank=True)
+    data_carga = models.DateTimeField(auto_now_add=True)
+    fonte = models.CharField(max_length=20, default='CVM')
+
+    class Meta:
+        db_table = 'rotinas_automaticas_fre_cia_aberta_auditor'
+        verbose_name = 'FRE Auditor'
+        verbose_name_plural = 'FRE Auditores'
+
+    def __str__(self):
+        return f"{self.nome_companhia} - {self.auditor}"
+
+
+class FreCiaAbertaCapitalSocial(models.Model):
+    """Tabela FRE - Capital Social"""
+    cnpj_companhia = models.TextField(null=True, blank=True)
+    data_referencia = models.TextField(null=True, blank=True)
+    versao = models.TextField(null=True, blank=True)
+    id_documento = models.TextField(null=True, blank=True)
+    nome_companhia = models.TextField(null=True, blank=True)
+    id_capital_social = models.TextField(null=True, blank=True)
+    tipo_capital = models.TextField(null=True, blank=True)
+    data_autorizacao_aprovacao = models.TextField(null=True, blank=True)
+    valor_capital = models.FloatField(null=True, blank=True)
+    prazo_integralizacao = models.TextField(null=True, blank=True)
+    quantidade_acoes_ordinarias = models.FloatField(null=True, blank=True)
+    quantidade_acoes_preferenciais = models.FloatField(null=True, blank=True)
+    quantidade_total_acoes = models.FloatField(null=True, blank=True)
+    data_carga = models.DateTimeField(auto_now_add=True)
+    fonte = models.CharField(max_length=20, default='CVM')
+
+    class Meta:
+        db_table = 'rotinas_automaticas_fre_cia_aberta_capital_social'
+        verbose_name = 'FRE Capital Social'
+        verbose_name_plural = 'FRE Capital Social'
+
+    def __str__(self):
+        return f"{self.nome_companhia} - {self.tipo_capital}"
+
+
+class FreCiaAbertaGenerico(models.Model):
+    """Tabela FRE - Modelo Genérico para outros arquivos FRE"""
+    tipo_arquivo = models.CharField(max_length=100, null=True, blank=True)  # Para identificar o tipo
+    cnpj_companhia = models.TextField(null=True, blank=True)
+    data_referencia = models.TextField(null=True, blank=True)
+    versao = models.TextField(null=True, blank=True)
+    id_documento = models.TextField(null=True, blank=True)
+    nome_companhia = models.TextField(null=True, blank=True)
+    # Campos genéricos para armazenar diferentes tipos de dados
+    campo_1 = models.TextField(null=True, blank=True)
+    campo_2 = models.TextField(null=True, blank=True)
+    campo_3 = models.TextField(null=True, blank=True)
+    campo_4 = models.TextField(null=True, blank=True)
+    campo_5 = models.TextField(null=True, blank=True)
+    campo_6 = models.TextField(null=True, blank=True)
+    campo_7 = models.TextField(null=True, blank=True)
+    campo_8 = models.TextField(null=True, blank=True)
+    campo_9 = models.TextField(null=True, blank=True)
+    campo_10 = models.TextField(null=True, blank=True)
+    campo_11 = models.TextField(null=True, blank=True)
+    campo_12 = models.TextField(null=True, blank=True)
+    campo_13 = models.TextField(null=True, blank=True)
+    campo_14 = models.TextField(null=True, blank=True)
+    campo_15 = models.TextField(null=True, blank=True)
+    campo_16 = models.TextField(null=True, blank=True)
+    campo_17 = models.TextField(null=True, blank=True)
+    campo_18 = models.TextField(null=True, blank=True)
+    campo_19 = models.TextField(null=True, blank=True)
+    campo_20 = models.TextField(null=True, blank=True)
+    # Campos numéricos para valores
+    valor_1 = models.FloatField(null=True, blank=True)
+    valor_2 = models.FloatField(null=True, blank=True)
+    valor_3 = models.FloatField(null=True, blank=True)
+    valor_4 = models.FloatField(null=True, blank=True)
+    valor_5 = models.FloatField(null=True, blank=True)
+    # Metadados
+    estrutura_original = models.TextField(null=True, blank=True)  # JSON com estrutura original
+    data_carga = models.DateTimeField(auto_now_add=True)
+    fonte = models.CharField(max_length=20, default='CVM')
+
+    class Meta:
+        db_table = 'rotinas_automaticas_fre_cia_aberta_generico'
+        verbose_name = 'FRE Genérico'
+        verbose_name_plural = 'FRE Genéricos'
+
+    def __str__(self):
+        return f"{self.nome_companhia} - {self.tipo_arquivo}"

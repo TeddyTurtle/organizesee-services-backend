@@ -35,6 +35,14 @@ django.setup()
 from django.db import connection, transaction
 from rotinas_automaticas.models import FundoListadoB3, AnualFcaCiaAbertaValorMobiliario, RegistroExecucao
 
+# Importar gerenciador de arquivos
+sys.path.append(os.path.dirname(os.path.dirname(__file__)))
+try:
+    from gerenciador_arquivos import GerenciadorArquivos
+except ImportError:
+    print("⚠️  Gerenciador de arquivos não encontrado - usando método legado")
+    GerenciadorArquivos = None
+
 
 class CargaB3TradeInformation:
     """Classe para processar arquivos TradeInformationConsolidatedFile da B3"""
@@ -48,6 +56,9 @@ class CargaB3TradeInformation:
         self.lista_tickers_acao = set()
         self.arquivos_processados = []
         self.total_linhas_processadas = 0
+        
+        # Instanciar gerenciador de arquivos se disponível
+        self.gerenciador = GerenciadorArquivos() if GerenciadorArquivos else None
         self.total_linhas_inseridas = 0
         self.total_linhas_rejeitadas = 0
         self.total_linhas_atualizadas = 0
@@ -542,8 +553,32 @@ class CargaB3TradeInformation:
         return bool(ticker and ticker.replace('-', '').replace('.', '').isalnum())
     
     def mover_arquivo_processado(self, info_arquivo, data_dos_dados=None):
-        """Move arquivo processado para pasta processados com novo nome"""
+        """Move arquivo processado para pasta processados usando gerenciador padronizado"""
         try:
+            nome_arquivo = info_arquivo['nome']
+            
+            # Usar gerenciador padronizado se disponível
+            if self.gerenciador:
+                detalhes_processamento = {
+                    'registros_inseridos': info_arquivo.get('registros_inseridos', 0),
+                    'tempo_processamento': info_arquivo.get('tempo_processamento', 0),
+                    'script_utilizado': 'carga_b3_TradeInformationConsolidatedFile_sem_emoji.py',
+                    'status': 'SUCESSO',
+                    'metodo_processamento': 'ROTINA_B3'
+                }
+                
+                resultado = self.gerenciador.mover_arquivo_processado(nome_arquivo, detalhes_processamento)
+                if resultado['sucesso']:
+                    print(f"   ✅ Arquivo movido usando gerenciador padronizado: {resultado['arquivo_destino']}")
+                    self.arquivos_processados.append(resultado['arquivo_destino'])
+                    # Criar marcador de processamento
+                    self.gerenciador.criar_marcador_processamento(nome_arquivo, "PROCESSADO_B3")
+                    return
+                else:
+                    print(f"   ⚠️  Erro no gerenciador padronizado: {resultado['erro']}")
+                    print("   Usando método legado...")
+            
+            # Método legado caso gerenciador não esteja disponível
             nome_original = info_arquivo['nome']
             caminho_original = info_arquivo['caminho']
             

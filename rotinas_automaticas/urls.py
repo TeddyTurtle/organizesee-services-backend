@@ -12,6 +12,8 @@ urlpatterns = [
     # APIs do Scheduler - Fila de Execução
     path('api/scheduler/carga-diaria/', views.executar_carga_diaria, name='scheduler_carga_diaria'),
     path('api/scheduler/executar/', views.executar_scheduler, name='scheduler_executar'),
+    path('api/scheduler/processamento-automatico/', views.executar_processamento_automatico, name='scheduler_processamento_automatico'),
+    path('api/scheduler/status-arquivos/', views.verificar_status_arquivos, name='scheduler_status_arquivos'),
     path('api/scheduler/fila/status/', views.status_fila_execucao, name='scheduler_fila_status'),
     path('api/scheduler/logs/', views.logs_scheduler, name='scheduler_logs'),
     path('api/scheduler/fila/<int:item_id>/cancelar/', views.cancelar_item_fila, name='scheduler_cancelar_item'),
